@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>User Dashboard</title>
+</head>
+<body class="bg-gray-50">
+
+    <div class="flex flex-col md:grid md:grid-cols-[250px_1fr] min-h-screen">
+        
+        <div class="bg-blue-600 flex flex-row md:flex-col p-6 md:p-10 gap-4 md:gap-10 text-lg text-white overflow-x-auto">
+            <h2 class="hidden md:block font-bold text-2xl mb-4">Admin</h2>
+            <p><a href="#" class="hover:underline">Users</a></p>
+            <p><a href="#" class="hover:underline">Categories</a></p>
+            <p><a href="#" class="hover:underline">Profession</a></p>
+            <p><a href="#" class="hover:underline">Blogs</a></p>
+        </div>
+        
+        <div class="p-4 md:p-10">
+            <h1 class="text-3xl md:text-4xl font-medium mb-6">Users Dashboard</h1>
+            
+            <button class="addbtn text-lg text-white px-6 py-2 rounded bg-blue-500 hover:bg-blue-700 transition mb-6">
+                + Add User
+            </button>
+
+            <div id="userModal" class="fixed inset-0 hidden bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                <div class="bg-white w-full max-w-md p-6 rounded-lg shadow-2xl">
+                    <h2 class="text-2xl font-semibold mb-4">User Details</h2>
+                    <input type="text" id="name" placeholder="Enter Name" class="w-full border p-2 mb-3 rounded focus:ring-2 focus:ring-blue-400 outline-none"/>
+                    <input type="number" id="age" placeholder="Enter Age" class="w-full border p-2 mb-3 rounded focus:ring-2 focus:ring-blue-400 outline-none"/>
+                    <input type="text" id="city" placeholder="Enter City" class="w-full border p-2 mb-5 rounded focus:ring-2 focus:ring-blue-400 outline-none"/>
+                    <div class="flex justify-end gap-3">
+                        <button id="cancelBtn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded">Cancel</button>
+                        <button id="saveBtn" class="px-4 py-2 bg-blue-600 text-white rounded">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded shadow">
+                <table class="table min-w-full border-collapse">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="border-b px-4 py-3 text-left">Name</th>
+                            <th class="border-b px-4 py-3 text-center">Age</th>
+                            <th class="border-b px-4 py-3 text-center">City</th>
+                            <th class="border-b px-4 py-3 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <tr class="odd:bg-white even:bg-gray-50 hover:bg-blue-50">
+                            <td class="border-b px-4 py-3">Ali</td>
+                            <td class="border-b px-4 py-3 text-center">25</td>
+                            <td class="border-b px-4 py-3 text-center">Lahore</td>
+                            <td class="border-b px-4 py-3 text-center flex justify-center gap-2">
+                                <button class="editBtn bg-green-500 text-white px-3 py-1 rounded text-sm">Edit</button>
+                                <button class="deleteBtn bg-red-500 text-white px-3 py-1 rounded text-sm">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> 
+</body>
+</html>
